@@ -19,7 +19,8 @@ const ALLOWED_FONT_SIZE_PATTERNS = [
   'clamp(', 'inherit',
   // Special intentional values: 16px (body baseline), fixed icon sizes,
   // and the 8rem 404 display. Listed explicitly.
-  '16px', '18px', '20px', '22px', '24px', '28px', '32px', '40px', '48px',
+  // 9px is the deliberate narrow-viewport (<=414px) app-bar brand size.
+  '9px', '16px', '18px', '20px', '22px', '24px', '28px', '32px', '40px', '48px',
   '8rem',
   // The 0.875em on <code> is intentionally relative — keep as-is
   '0.875em',

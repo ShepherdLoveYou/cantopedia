@@ -45,7 +45,7 @@ const { initialTitle, prevId = 'hub-pivot-prev', nextId = 'hub-pivot-next', titl
   .hub-pivot-title {
     /* WP10 Panorama style — see Hub.astro for rationale. */
     font-size: clamp(1.8rem, 7.5vw, 4.5rem);
-    font-weight: 200;
+    font-weight: var(--fw-light);
     letter-spacing: -0.035em;
     line-height: 1;
     margin: 0;
@@ -109,7 +109,7 @@ const { initialTitle, prevId = 'hub-pivot-prev', nextId = 'hub-pivot-next', titl
       justify-content: center;
     }
     .hub-pivot-arrow {
-      font-size: var(--fs-h2);
+      font-size: var(--fs-title);
     }
     .hub-pivot-peek { display: none; }
   }

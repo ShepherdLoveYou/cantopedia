@@ -6,6 +6,50 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-05-24
+
+Fourth tagged release — the Windows Phone 10-inspired UI phase 4, building on
+the Start Screen shipped in v0.3.0.
+
+### Added
+
+- Hamburger drawer with acrylic blur, holding the eight category links,
+  locale picker and theme toggle. Focus-trapped; closes on Esc, scrim,
+  link navigation and `astro:before-preparation`.
+- Dark / Light / Auto themes driven by `<html data-theme>`, persisted in
+  `localStorage`, with an inline pre-paint script to avoid FOUC. Auto
+  follows `prefers-color-scheme`.
+- Continuum "domino" staggered entrance animation on page loads and
+  navigation (pure CSS).
+- Design spec: `docs/superpowers/specs/2026-05-24-uwp-phase4-design.md`.
+
+### Changed
+
+- Re-themed literal white surfaces onto `var(--t-card)`; legacy
+  `--bg/--plate/--ink/--rule` variables aliased to new `--t-*` tokens.
+- Live Tile flip extended from the WIDE tile to every tile size, with a
+  1.4s per-tile phase offset on a 10s cycle.
+- Category icons enlarged: WIDE 88px, MEDIUM 72px, SMALL 48px; small-tile
+  captions unhidden.
+
+## [0.3.0] — 2026-05-24
+
+Third tagged release — Windows Phone 10-inspired UI phases 2 and 3.
+
+### Added
+
+- Start Screen-style homepage: eight category Live Tiles with size variety
+  and monoline SVG `CategoryIcon` components.
+- Three-item `CategoryPivot` strip (prev / current / next) on category
+  browse pages.
+- `categoryOrder` helper plus unit tests in `site/src/lib/categoryOrder.test.ts`.
+- Design specs and implementation plans under `docs/superpowers/`.
+
+### Changed
+
+- Homepage, browse and dish-detail layouts restyled to the WP10 visual
+  language; the site still builds all 576 pages.
+
 ## [0.1.0] — 2026-05-24
 
 The "everything actually works" first release. **All 66 dishes complete** with

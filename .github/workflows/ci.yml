@@ -34,6 +34,17 @@ jobs:
           PYTHONUTF8: "1"
         run: python -m pipeline validate
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install pipeline dev dependencies (locked)
+        working-directory: pipeline
+        run: uv sync --locked --all-extras
+
+      - name: Run pipeline tests
+        working-directory: pipeline
+        run: uv run --locked --all-extras pytest --cov=pipeline --cov-report=term-missing
+
   astro-build:
     runs-on: ubuntu-latest
     steps:
@@ -52,6 +63,10 @@ jobs:
       - name: Install
         working-directory: site
         run: pnpm install --frozen-lockfile
+
+      - name: Test
+        working-directory: site
+        run: pnpm test
 
       - name: Astro check
         working-directory: site
